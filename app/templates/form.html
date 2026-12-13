@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} - Student Manager{% endblock %}
+{% block content %}
+<h2 id="form-heading">{{ heading }}</h2>
+{% if error %}<div class="error" id="error">{{ error }}</div>{% endif %}
+<form method="post" id="student-form">
+  <label for="name">Name</label>
+  <input type="text" name="name" id="name" value="{{ student.name }}">
+  <label for="email">Email</label>
+  <input type="text" name="email" id="email" value="{{ student.email }}">
+  <label for="department">Department</label>
+  <select name="department" id="department">
+    <option value="">-- Select --</option>
+    {% for d in departments %}
+    <option value="{{ d }}" {% if student.department == d %}selected{% endif %}>{{ d }}</option>
+    {% endfor %}
+  </select>
+  <br><br>
+  <button type="submit" id="submit-btn">Save</button>
+</form>
+{% endblock %}

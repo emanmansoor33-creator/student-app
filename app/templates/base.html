@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Student Manager{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
+    nav a { margin-right: 15px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    .flash { background: #e6ffed; border: 1px solid #34a853; padding: 10px; margin: 10px 0; }
+    .error { background: #ffe6e6; border: 1px solid #d93025; padding: 10px; margin: 10px 0; }
+    label { display: block; margin-top: 10px; }
+    input, select { padding: 6px; width: 300px; }
+    button { padding: 6px 14px; }
+  </style>
+</head>
+<body>
+  <h1 id="app-title">Student Manager</h1>
+  <nav>
+    <a href="{{ url_for('index') }}" id="nav-home">Home</a>
+    <a href="{{ url_for('add_student') }}" id="nav-add">Add Student</a>
+    <a href="{{ url_for('about') }}" id="nav-about">About</a>
+  </nav>
+  {% with messages = get_flashed_messages() %}
+    {% for m in messages %}<div class="flash" id="flash">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>
