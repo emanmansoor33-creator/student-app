@@ -15,6 +15,20 @@ DB_CONFIG = dict(
     autocommit=True,
 )
 
+
+
+def read_delay():
+    """Seconds the home page waits before responding (from the RESPONSE_DELAY file)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "RESPONSE_DELAY")
+    try:
+        with open(path) as f:
+            return max(0.0, float(f.read().strip()))
+    except (OSError, ValueError):
+        return 0.0
+
+
+RESPONSE_DELAY = read_delay()
+
 DEPARTMENTS = ["Computer Science", "Data Science", "Software Engineering", "Electrical Engineering"]
 
 
@@ -61,6 +75,7 @@ def validate(form):
 
 @app.route("/")
 def index():
+    time.sleep(RESPONSE_DELAY)
     q = request.args.get("q", "").strip()
     if q:
         like = f"%{q}%"
